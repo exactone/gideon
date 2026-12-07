@@ -1,13 +1,17 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
+import { connection } from "next/server";
+import { Suspense } from "react";
 
 import { SiteShell } from "@/components/SiteShell";
-import { getHomePage } from "@/lib/content";
+import { getPage } from "@/lib/api";
 import { isLang } from "@/lib/i18n";
 
+/** 請求時才向後端取資料（`next build` 時不連 API），結果由 `getPage` 快取。 */
 async function loadHome(params: PageProps<"/[lang]">["params"]) {
+  await connection();
   const { lang } = await params;
-  return isLang(lang) ? getHomePage(lang) : null;
+  return isLang(lang) ? getPage(lang, "/") : null;
 }
 
 export async function generateMetadata({ params }: PageProps<"/[lang]">): Promise<Metadata> {
@@ -16,8 +20,7 @@ export async function generateMetadata({ params }: PageProps<"/[lang]">): Promis
   return { title: page.documentTitle, description: page.description };
 }
 
-/** 首頁：大 banner 與圖片磚塊（不顯示內頁 banner）。 */
-export default async function HomePage({ params }: PageProps<"/[lang]">) {
+async function Home({ params }: PageProps<"/[lang]">) {
   const page = await loadHome(params);
   if (!page) notFound();
 
@@ -26,5 +29,14 @@ export default async function HomePage({ params }: PageProps<"/[lang]">) {
       {/* display: contents 讓 banner 與 article 在 DOM 排版上與原站一樣是 #index_container 的直接子元素 */}
       <div style={{ display: "contents" }} dangerouslySetInnerHTML={{ __html: page.html }} />
     </SiteShell>
+  );
+}
+
+/** 首頁：大 banner 與圖片磚塊（不顯示內頁 banner）。 */
+export default function HomePage(props: PageProps<"/[lang]">) {
+  return (
+    <Suspense fallback={null}>
+      <Home {...props} />
+    </Suspense>
   );
 }

@@ -1,7 +1,8 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-  /* config options here */
+  // 產生精簡的 server.js 與所需 node_modules，供 Docker image 使用
+  output: "standalone",
   cacheComponents: true,
   partialPrefetching: true,
 };

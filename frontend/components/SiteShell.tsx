@@ -3,17 +3,11 @@ import type { ReactNode } from "react";
 
 import { Dropdown } from "@/components/Dropdown";
 import { ShellClient, SlidebarToggle } from "@/components/ShellClient";
+import { getMenu } from "@/lib/api";
+import type { MenuNode } from "@/lib/api";
 import { LANG_MENU_ORDER, LANG_NAMES, localeHref } from "@/lib/i18n";
 import type { Lang } from "@/lib/i18n";
-import {
-  ASSETS,
-  COMPANY_NAME_EN,
-  CONTACT,
-  MAIN_MENU,
-  UI_TEXT,
-  isActive,
-  isMenuGroup,
-} from "@/lib/site";
+import { ASSETS, COMPANY_NAME_EN, CONTACT, UI_TEXT, isActive } from "@/lib/site";
 
 interface SiteShellProps {
   lang: Lang;
@@ -35,13 +29,19 @@ function MultilineLabel({ text }: { text: string }) {
   ));
 }
 
-function MainMenuItems({ lang, path }: { lang: Lang; path: string }) {
-  return MAIN_MENU.map((item) => {
-    const label = item.label[lang];
+interface MenuProps {
+  lang: Lang;
+  path: string;
+  menu: MenuNode[];
+}
+
+function MainMenuItems({ lang, path, menu }: MenuProps) {
+  return menu.map((item) => {
+    const label = item.label;
     const title = label.replace("\n", " ");
     const active = isActive(item, path);
 
-    if (isMenuGroup(item)) {
+    if (item.children) {
       return (
         <Dropdown
           key={item.path}
@@ -57,8 +57,8 @@ function MainMenuItems({ lang, path }: { lang: Lang; path: string }) {
           <ul className="dropdown-menu" role="menu">
             {item.children.map((child) => (
               <li key={child.path}>
-                <Link href={localeHref(child.path, lang)} title={child.label[lang]}>
-                  {child.label[lang]}
+                <Link href={localeHref(child.path, lang)} title={child.label}>
+                  {child.label}
                 </Link>
               </li>
             ))}
@@ -104,7 +104,7 @@ function LanguageMenu({ lang, path, className }: { lang: Lang; path: string; cla
   );
 }
 
-function Slidebar({ lang, path }: { lang: Lang; path: string }) {
+function Slidebar({ lang, path, menu }: MenuProps) {
   return (
     <nav>
       <div id="nav" className="col-xs-12">
@@ -112,7 +112,7 @@ function Slidebar({ lang, path }: { lang: Lang; path: string }) {
           <div className="navbar-collapse">
             <ul id="main_menu" className="nav navbar-nav" role="navigation">
               <LanguageMenu lang={lang} path={path} className="language-sm-xs dropdown" />
-              <MainMenuItems lang={lang} path={path} />
+              <MainMenuItems lang={lang} path={path} menu={menu} />
             </ul>
           </div>
         </div>
@@ -121,7 +121,7 @@ function Slidebar({ lang, path }: { lang: Lang; path: string }) {
   );
 }
 
-function Header({ lang, path, isHome }: { lang: Lang; path: string; isHome: boolean }) {
+function Header({ lang, path, menu, isHome }: MenuProps & { isHome: boolean }) {
   return (
     <header>
       <div id="header" className={isHome ? "index_header navbar-fixed-top" : "in_header navbar-fixed-top"}>
@@ -141,7 +141,7 @@ function Header({ lang, path, isHome }: { lang: Lang; path: string; isHome: bool
                 <div className="navbar-header visible-xs" />
                 <ul id="other-nav" className="nav navbar-nav visible-xs" />
                 <ul id="main_menu" className="nav navbar-nav hidden-sm" role="navigation">
-                  <MainMenuItems lang={lang} path={path} />
+                  <MainMenuItems lang={lang} path={path} menu={menu} />
                   <LanguageMenu
                     lang={lang}
                     path={path}
@@ -228,12 +228,13 @@ function Footer({ lang }: { lang: Lang }) {
   );
 }
 
-/** 全站共用版面，DOM 結構與 class 名稱與原站一致，以沿用原站 CSS。 */
-export function SiteShell({ lang, path, isHome = false, children }: SiteShellProps) {
+/** 全站共用版面，DOM 結構與 class 名稱與原站一致，以沿用原站 CSS；主選單由後端 API 提供。 */
+export async function SiteShell({ lang, path, isHome = false, children }: SiteShellProps) {
+  const menu = await getMenu(lang);
   return (
-    <ShellClient slidebar={<Slidebar lang={lang} path={path} />}>
+    <ShellClient slidebar={<Slidebar lang={lang} path={path} menu={menu} />}>
       <div id="index_container" className="container-fluid">
-        <Header lang={lang} path={path} isHome={isHome} />
+        <Header lang={lang} path={path} menu={menu} isHome={isHome} />
         {!isHome && <InnerBanner />}
         {children}
         <Footer lang={lang} />
