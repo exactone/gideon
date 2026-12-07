@@ -27,7 +27,7 @@ https://www.act-gideon.com.tw/about/about-about?lang=tw
 | 前端 | Next.js（App Router）+ React + TypeScript |
 | 部署 | Kubernetes：前端 / 後端 / DB 各自跑在 pod 內，透過 Service 溝通；本機與一般 VM 用 k3s，雲端用託管 k8s；manifest 用 Kustomize 管理 |
 
-## 目錄結構（規劃）
+## 目錄結構
 
 ```
 gideon/
@@ -39,21 +39,27 @@ gideon/
 │   │   ├── services/       # 商業邏輯
 │   │   ├── models.py       # SQLAlchemy ORM models
 │   │   ├── schemas.py      # Pydantic schemas
-│   │   └── db.py           # engine / session / Depends
+│   │   ├── db.py           # engine / session / Depends
+│   │   └── seed.py         # 把 seed_data/ 匯入 DB（upsert，可重複執行）
 │   ├── alembic/            # migrations
-│   ├── tests/
+│   ├── seed_data/          # 選單 menu.json 與各語系頁面 JSON（由 scripts/extract_original.py 產生）
+│   ├── tests/              # pytest，使用獨立的 gideon_test 資料庫
 │   └── Dockerfile
 ├── frontend/               # Next.js + TypeScript
-│   ├── app/                # 路由，例如 app/about/[slug]/page.tsx
+│   ├── app/                # app/[lang]/...；not-found-404/ 供 proxy 回 404 狀態碼
 │   ├── components/
-│   ├── lib/                # API client、型別
+│   ├── lib/                # api.ts（API client、型別）、site.ts（不入庫的固定資料）
+│   ├── proxy.ts            # ?lang= 改寫成 /[lang]/...，不存在的頁面改寫到 404 路由
 │   ├── public/             # 靜態圖片（logo、banner）
 │   └── Dockerfile
-└── deploy/k8s/             # Kustomize
-    ├── base/               # postgres（StatefulSet+PVC）、backend（Deployment+migration Job）、frontend、ingress
-    └── overlays/
-        ├── local/          # 本機 / VM 上的 k3s，DB 在叢集內
-        └── cloud/          # 雲端，可改接託管 DB
+└── deploy/
+    ├── build-images.sh     # docker build 兩個 image 並匯入 k3s（需 sudo）
+    └── k8s/                # Kustomize，namespace 為 gideon
+        ├── deploy.sh       # 依序部署：DB → migrate Job → backend / frontend / ingress
+        ├── base/           # postgres（StatefulSet+PVC）、backend（Deployment+migrate Job）、frontend、ingress
+        └── overlays/
+            ├── local/      # 本機 / VM 上的 k3s，DB 在叢集內；secret.env 不 commit
+            └── cloud/      # 雲端骨架（尚未使用），可改接託管 DB
 ```
 
 ## 常用指令
@@ -77,18 +83,29 @@ npm run dev                               # http://localhost:3000
 npm run build && npm run lint
 ```
 
-原站內容擷取（在 repo 根目錄；由 `reference/original-site/` 產生 `frontend/content/pages/`）：
+原站內容擷取（在 repo 根目錄；由 `reference/original-site/` 產生 `backend/seed_data/pages/`，再由 seed 匯入 DB）：
 
 ```bash
 uv run scripts/extract_original.py
 ```
 
-k8s 部署（在 repo 根目錄）：
+k8s 部署（在 repo 根目錄；完整步驟、密碼存放與搬運見 `docs/deploy.md`）：
 
 ```bash
-kubectl apply -k deploy/k8s/overlays/local          # 部署全部資源
-kubectl wait --for=condition=complete job/migrate   # 等 migration Job 完成後 backend 才更新
-kubectl port-forward svc/postgres 5432:5432         # 本機開發時連叢集內的 DB
+deploy/build-images.sh                              # 建 image（tag = git commit）並匯入 k3s，需 sudo
+deploy/k8s/deploy.sh local                          # DB → migrate Job（upgrade + seed）→ app，依序部署
+kubectl -n gideon port-forward svc/postgres 5432:5432   # 本機開發時連叢集內的 DB
+```
+
+- Claude 的非互動 shell 不會載入 `~/.profile`，執行 kubectl 時需加 `KUBECONFIG=~/.kube/config`。
+- 各 manifest 以 label `gideon/stage`（`db` / `migrate` / `app`）分組，`deploy.sh` 依此控制部署順序。
+
+本機開發流程（後端 `.env` 參考 `backend/.env.example`，前端參考 `frontend/.env.example`）：
+
+```bash
+kubectl -n gideon port-forward svc/postgres 5432:5432   # 另開一個終端機
+cd backend && uv run alembic upgrade head && uv run python -m app.seed && uv run fastapi dev app/main.py
+cd frontend && npm run dev
 ```
 
 ## 開發慣例
@@ -97,8 +114,11 @@ kubectl port-forward svc/postgres 5432:5432         # 本機開發時連叢集�
 - **頁面資料模型**：以「選單分類 / 頁面（slug）/ 語系內容」為核心，前端路由與原站 URL 結構對齊（如 `/about/about-about`）。
 - **前端語系路由**：對外網址與原站相同（`/about/about-about?lang=tw`），由 `frontend/proxy.ts` 內部改寫成 `app/[lang]/...`；站內連結一律用 `localeHref()` 帶上 `?lang=`。
 - **前端版面**：沿用原站 CSS（`public/css/`，Bootstrap 3），元件的 DOM 結構與 class 名稱需與原站一致；Next.js 16 有破壞性變更，寫碼前先查 `frontend/node_modules/next/dist/docs/`。
-- **前端資料取得**：以 Server Components 呼叫後端 API；後端位址由環境變數 `NEXT_PUBLIC_API_BASE_URL` / `API_BASE_URL` 設定，不寫死。
-- **設定與機密**：DB 連線字串等放 `.env`（不 commit），提供 `.env.example`。
+- **前端資料取得**：以 Server Components 呼叫後端 API（`lib/api.ts`），後端位址由 `API_BASE_URL` 設定，不寫死。
+  - 讀資料前先 `await connection()` 並包在 `<Suspense>` 內，讓 `next build` 不需要連到後端；API 結果用 `"use cache"` + `cacheLife("minutes")` 快取。
+  - 頁面在串流開始後呼叫 `notFound()` 只能回 200，所以 404 狀態碼由 `proxy.ts` 先比對 `/api/v1/pages` 清單決定。
+- **後端 API**：`/api/v1/menu`、`/api/v1/pages`、`/api/v1/page?path=`（首頁為 `/`），JSON 欄位用 camelCase，與 `frontend/lib/api.ts` 的型別一致。
+- **設定與機密**：DB 密碼的正式來源是 `deploy/k8s/overlays/local/secret.env`，本機開發用 `backend/.env`；兩者都不 commit，只提供範本，細節見 `docs/deploy.md`。
 - **TypeScript**：`strict: true`，避免 `any`；API 回應型別與後端 Pydantic schema 保持一致。
 - **圖片與素材**：從原站取得的圖片放 `frontend/public/`，並保留原始檔名以利對照；目錄名含空白時改為小寫加連字號（如 `PROJECT SITES/` → `project-sites/`）。
 - **Git**：主分支為 `master`（不是 `main`）。
@@ -112,6 +132,5 @@ kubectl port-forward svc/postgres 5432:5432         # 本機開發時連叢集�
 
 ## 環境注意事項
 
-- 本機目前未安裝 Node.js；前端開發前需先安裝（建議 Node 22 LTS，可用 `nvm` / `fnm`）。
 - PostgreSQL 跑在 k8s 叢集內（StatefulSet + PVC），不另外裝在本機。
-- 本機尚未安裝 k3s、kubectl 與 image 建置工具（Docker 或 nerdctl）；安裝需要 sudo，由我自行執行。
+- k3s、kubectl、Docker、Node 22 已安裝；Docker 需要在加入 `docker` 群組後重新登入的 shell 中才能使用。把 image 匯入 k3s（`k3s ctr images import`）需要 sudo，由我自行執行。
