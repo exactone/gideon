@@ -22,6 +22,7 @@ ENV NODE_ENV=production \
 COPY --from=build --chown=node:node /app/.next/standalone ./
 COPY --from=build --chown=node:node /app/.next/static ./.next/static
 COPY --from=build --chown=node:node /app/public ./public
-USER node
+# 用數字 UID（node 使用者 = 1000）：k8s 的 runAsNonRoot 無法從使用者名稱判斷是否為 root
+USER 1000
 EXPOSE 3000
 CMD ["node", "server.js"]

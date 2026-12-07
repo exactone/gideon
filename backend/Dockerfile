@@ -17,6 +17,7 @@ RUN useradd --system --uid 10001 app
 COPY --from=build --chown=app:app /app /app
 ENV PATH="/app/.venv/bin:$PATH" \
     PYTHONUNBUFFERED=1
-USER app
+# 用數字 UID：k8s 的 runAsNonRoot 無法從使用者名稱判斷是否為 root
+USER 10001
 EXPOSE 8000
 CMD ["fastapi", "run", "app/main.py", "--host", "0.0.0.0", "--port", "8000", "--proxy-headers"]
