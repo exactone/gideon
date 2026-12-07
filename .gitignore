@@ -11,3 +11,7 @@ wheels/
 
 # 原站截圖（本機參考，可重新產生）
 reference/original-site/screenshots/
+
+# 環境變數與 k8s 機密（只 commit *.example）
+.env
+deploy/k8s/overlays/*/secret.env
