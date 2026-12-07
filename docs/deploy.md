@@ -26,7 +26,7 @@ backend / migrate Job ──► Service postgres:5432 ──► StatefulSet post
 | 項目 | 檢查方式 | 備註 |
 | --- | --- | --- |
 | k3s | `kubectl get nodes` 顯示 `Ready` | |
-| kubeconfig | `echo $KUBECONFIG` → `~/.kube/config` | 已寫在 `~/.profile`；非互動 shell（例如 Claude）需自行加 `KUBECONFIG=~/.kube/config` |
+| kubeconfig | `echo $KUBECONFIG` → `~/.kube/config` | 寫在 `~/.bashrc`（`~/.profile` 只在登入時載入，一般終端機讀不到）；非互動 shell（例如 Claude）需自行加 `KUBECONFIG=~/.kube/config`。`kubectl`、`deploy.sh` 不要加 sudo |
 | Docker | `docker ps` 不出現 permission denied | 加入 `docker` 群組後要**重新登入**才生效 |
 | sudo | | 把 image 匯入 k3s（`k3s ctr images import`）需要 |
 
@@ -206,6 +206,8 @@ unset NEW
 | backend 一直不 Ready | `/api/v1/health` 連不到 DB | `kubectl -n gideon logs deploy/backend` |
 | 頁面顯示正常但狀態碼都是 200 | frontend 連不到 backend 的頁面清單（proxy 會放行） | 確認 backend Ready、`API_BASE_URL` 正確 |
 | `docker: permission denied` | 加入 docker 群組後尚未重新登入 | 登出再登入 |
+| `error loading config file "/etc/rancher/k3s/k3s.yaml": permission denied` | 沒設定 `KUBECONFIG`，kubectl 改讀只有 root 能讀的原始設定檔 | `export KUBECONFIG=~/.kube/config`，並寫進 `~/.bashrc`；不要用 sudo 繞過 |
+| pod `CreateContainerConfigError`，describe 顯示 `runAsNonRoot and image has non-numeric user` | Dockerfile 的 `USER` 是使用者名稱，k8s 無法確認不是 root | `USER` 改用數字 UID（backend `10001`、frontend `1000`），重建 image 再部署 |
 
 ## 正式網址與搜尋引擎（SEO）
 

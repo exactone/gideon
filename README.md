@@ -44,9 +44,12 @@ mkdir -p ~/.kube
 sudo cp /etc/rancher/k3s/k3s.yaml ~/.kube/config
 sudo chown $USER:$USER ~/.kube/config
 chmod 600 ~/.kube/config
-echo 'export KUBECONFIG=~/.kube/config' >> ~/.profile
+echo 'export KUBECONFIG="$HOME/.kube/config"' >> ~/.bashrc
 export KUBECONFIG=~/.kube/config
 ```
+
+> 寫進 `~/.bashrc` 是為了讓之後開的每個終端機都會自動設定。不要寫在 `~/.profile`：它只在登入時載入，
+> 桌面開的終端機視窗或 tmux 通常不會讀到，`kubectl` 就會出現 `k3s.yaml: permission denied`。
 
 確認 k3s 正常：
 
@@ -101,6 +104,8 @@ deploy/k8s/deploy.sh local
 2. 執行一次性的 migrate Job：建立資料表，並匯入網站內容（選單、各語系頁面）
 3. 啟動 backend、frontend 與 ingress
 
+> ⚠️ `deploy.sh` 用自己的帳號執行，**不要加 `sudo`**。整個流程只有步驟 5 匯入 image 那一步需要 sudo（腳本會自己詢問密碼）。
+
 全部完成時不會有錯誤訊息，最後會顯示 `successfully rolled out`。
 
 ### 步驟 7：確認網站正常
@@ -145,9 +150,11 @@ deploy/k8s/deploy.sh local       # 更新資料表與內容後，滾動更新網
 | 症狀 | 處理 |
 | --- | --- |
 | `docker: permission denied` | 加入 docker 群組後還沒重新登入；登出再登入 |
-| `kubectl` 顯示 `connection refused` 或權限錯誤 | 確認已做步驟 2 的 kubeconfig 設定，並執行 `export KUBECONFIG=~/.kube/config` |
+| `kubectl` 或 `deploy.sh` 出現 `error loading config file "/etc/rancher/k3s/k3s.yaml": permission denied` | 沒有設定 `KUBECONFIG`，kubectl 改讀只有 root 能讀的 k3s 原始設定檔。執行 `export KUBECONFIG=~/.kube/config`；若每開新終端機都會發生，確認步驟 2 的那一行有寫進 `~/.bashrc`（不是 `~/.profile`）。**不要用 sudo 繞過** |
+| `kubectl` 顯示 `connection refused` | k3s 沒有在執行：`sudo systemctl status k3s` |
 | `secret.env: no such file` | 還沒做步驟 4 |
 | pod 狀態是 `ErrImagePull` / `ImagePullBackOff` | image 沒有匯入 k3s，重跑步驟 5 |
+| pod 狀態是 `CreateContainerConfigError`（migrate Job 逾時 `timed out waiting for the condition`），`kubectl -n gideon describe pod <pod 名稱>` 顯示 `container has runAsNonRoot and image has non-numeric user` | Dockerfile 的 `USER` 寫成使用者名稱，k8s 無法確認不是 root 而拒絕啟動。`USER` 必須用數字 UID（目前 backend 是 `10001`、frontend 是 `1000`）；修改後重跑步驟 5、6 |
 | migrate Job 失敗，log 出現 `password authentication failed` | `secret.env` 的密碼和資料庫實際的密碼不一樣，見 [`docs/deploy.md`](docs/deploy.md) |
 | 瀏覽器打不開，但 `kubectl -n gideon get pods` 都正常 | 80 port 被其他程式佔用（`sudo ss -ltnp \| grep ':80 '`）或被防火牆擋住 |
 

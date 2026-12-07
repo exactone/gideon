@@ -97,7 +97,8 @@ deploy/k8s/deploy.sh local                          # DB → migrate Job（upgra
 kubectl -n gideon port-forward svc/postgres 5432:5432   # 本機開發時連叢集內的 DB
 ```
 
-- Claude 的非互動 shell 不會載入 `~/.profile`，執行 kubectl 時需加 `KUBECONFIG=~/.kube/config`。
+- `KUBECONFIG` 設定在 `~/.bashrc`；Claude 的非互動 shell 不會載入它，執行 kubectl 時需加 `KUBECONFIG=~/.kube/config`。`kubectl`、`deploy.sh` 一律不加 sudo。
+- Dockerfile 的 `USER` 必須用數字 UID（manifest 設了 `runAsNonRoot: true`，用名稱會無法啟動）。
 - 各 manifest 以 label `gideon/stage`（`db` / `migrate` / `app`）分組，`deploy.sh` 依此控制部署順序。
 
 本機開發流程（後端 `.env` 參考 `backend/.env.example`，前端參考 `frontend/.env.example`）：
