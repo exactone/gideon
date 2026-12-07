@@ -2,12 +2,12 @@
 # requires-python = ">=3.12"
 # dependencies = ["beautifulsoup4>=4.12"]
 # ///
-"""從 reference/original-site 快照擷取各頁內容，輸出成前端（及之後 DB seed）使用的 JSON。
+"""從 reference/original-site 快照擷取各頁內容，輸出成 DB seed 使用的 JSON。
 
 用法（repo 根目錄）：
     uv run scripts/extract_original.py
 
-輸出：frontend/content/pages/{lang}/{name}.json
+輸出：backend/seed_data/pages/{lang}/{name}.json（由 backend 的 seed 匯入資料庫）
 """
 
 from __future__ import annotations
@@ -22,7 +22,7 @@ from bs4 import BeautifulSoup, Tag
 
 ROOT = Path(__file__).resolve().parent.parent
 SRC = ROOT / "reference" / "original-site" / "html"
-OUT = ROOT / "frontend" / "content" / "pages"
+OUT = ROOT / "backend" / "seed_data" / "pages"
 
 LANGS = ("tw", "en", "cn")
 ORIGIN = "https://www.act-gideon.com.tw"

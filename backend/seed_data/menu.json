@@ -1,0 +1,102 @@
+[
+  {
+    "path": "/about",
+    "label": {
+      "tw": "關於基鼎",
+      "en": "ABOUT",
+      "cn": "关于基鼎"
+    },
+    "children": [
+      {
+        "path": "/about/about-about",
+        "label": {
+          "tw": "關於",
+          "en": "ABOUT",
+          "cn": "关于"
+        }
+      },
+      {
+        "path": "/about/about-state-of-the-art",
+        "label": {
+          "tw": "最先進技術",
+          "en": "STATE OF THE ART",
+          "cn": "最先进技术"
+        }
+      },
+      {
+        "path": "/about/about-wanted",
+        "label": {
+          "tw": "徵求",
+          "en": "WANTED",
+          "cn": "徵求"
+        }
+      }
+    ]
+  },
+  {
+    "path": "/performance_and_benefits",
+    "label": {
+      "tw": "性能與優勢",
+      "en": "PERFORMANCE\n& BENEFITS",
+      "cn": "性能与优势"
+    }
+  },
+  {
+    "path": "/project_sites",
+    "label": {
+      "tw": "安裝實例",
+      "en": "PROJECT SITES",
+      "cn": "安装实例"
+    },
+    "children": [
+      {
+        "path": "/project_sites/project-sites-project-sites",
+        "label": {
+          "tw": "安裝實例",
+          "en": "PROJECT SITES",
+          "cn": "安装实例"
+        }
+      },
+      {
+        "path": "/project_sites/project-sites-project-sites-list",
+        "label": {
+          "tw": "安裝實例列表",
+          "en": "PROJECT SITES LIST",
+          "cn": "安装实例列表"
+        }
+      }
+    ]
+  },
+  {
+    "path": "/product",
+    "label": {
+      "tw": "產品",
+      "en": "PRODUCT",
+      "cn": "产品"
+    }
+  },
+  {
+    "path": "/state-of-the-art",
+    "label": {
+      "tw": "最先進技術",
+      "en": "STATE OF THE ART",
+      "cn": "最先进技术"
+    }
+  },
+  {
+    "path": "/contact",
+    "label": {
+      "tw": "聯絡我們",
+      "en": "CONTACT",
+      "cn": "联络我们"
+    }
+  },
+  {
+    "path": "/download",
+    "label": {
+      "tw": "檔案下載",
+      "en": "DOWNLOAD",
+      "cn": "档案下载"
+    }
+  }
+]
