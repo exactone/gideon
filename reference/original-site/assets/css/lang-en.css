@@ -1,0 +1,24 @@
+
+
+.lang_T, .lang_S { display:none !important;}
+
+
+#main_menu li a { font-size:13px;}
+
+
+
+@media (min-width:992px) and (max-width:1200px) {
+#main_menu li a {
+	font-size: 12px;
+    padding: 15px 8px;
+}
+}
+
+
+@media (min-width:768px) and (max-width:991px) {
+}
+
+
+@media (max-width:767px) {
+}
+
