@@ -1,0 +1,15 @@
+# 網站正式網址（canonical、hreflang、sitemap.xml、robots.txt 使用）。
+# 留空 = 非正式環境：robots.txt 禁止搜尋引擎收錄、sitemap 為空。
+# 綁定網域並確認 HTTPS 可用後，改成例如 https://www.example.com.tw（不含結尾斜線），再執行 deploy.sh。
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: frontend
+spec:
+  template:
+    spec:
+      containers:
+        - name: frontend
+          env:
+            - name: SITE_URL
+              value: ""

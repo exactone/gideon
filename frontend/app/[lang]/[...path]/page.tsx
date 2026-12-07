@@ -6,6 +6,7 @@ import { Suspense } from "react";
 import { SiteShell } from "@/components/SiteShell";
 import { getPage } from "@/lib/api";
 import { isLang } from "@/lib/i18n";
+import { pageAlternates } from "@/lib/seo";
 
 /**
  * Cache Components 要求至少回傳一組參數；頁面內容在請求時才取得，
@@ -28,7 +29,11 @@ export async function generateMetadata({
 }: PageProps<"/[lang]/[...path]">): Promise<Metadata> {
   const page = await loadPage(params);
   if (!page) return {};
-  return { title: page.documentTitle, description: page.description };
+  return {
+    title: page.documentTitle,
+    description: page.description,
+    alternates: await pageAlternates(page.path, page.lang),
+  };
 }
 
 async function Content({ params }: PageProps<"/[lang]/[...path]">) {

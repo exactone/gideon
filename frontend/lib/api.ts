@@ -64,6 +64,14 @@ export async function getPage(lang: Lang, path: string): Promise<PageContent | n
   return apiGet<PageContent>("/page", { path, lang });
 }
 
+/** 某語系所有頁面的路徑（sitemap 與 hreflang 用） */
+export async function getPageList(lang: Lang): Promise<string[]> {
+  "use cache";
+  cacheLife("minutes");
+  cacheTag("content");
+  return (await apiGet<PageList>("/pages", { lang }))?.paths ?? [];
+}
+
 export async function getMenu(lang: Lang): Promise<MenuNode[]> {
   "use cache";
   cacheLife("minutes");

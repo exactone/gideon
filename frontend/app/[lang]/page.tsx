@@ -6,6 +6,7 @@ import { Suspense } from "react";
 import { SiteShell } from "@/components/SiteShell";
 import { getPage } from "@/lib/api";
 import { isLang } from "@/lib/i18n";
+import { pageAlternates } from "@/lib/seo";
 
 /** 請求時才向後端取資料（`next build` 時不連 API），結果由 `getPage` 快取。 */
 async function loadHome(params: PageProps<"/[lang]">["params"]) {
@@ -17,7 +18,11 @@ async function loadHome(params: PageProps<"/[lang]">["params"]) {
 export async function generateMetadata({ params }: PageProps<"/[lang]">): Promise<Metadata> {
   const page = await loadHome(params);
   if (!page) return {};
-  return { title: page.documentTitle, description: page.description };
+  return {
+    title: page.documentTitle,
+    description: page.description,
+    alternates: await pageAlternates(page.path, page.lang),
+  };
 }
 
 async function Home({ params }: PageProps<"/[lang]">) {

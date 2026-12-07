@@ -5,6 +5,8 @@ namespace: gideon
 resources:
   - namespace.yaml
   - ../../base
+patches:
+  - path: frontend-site-url.yaml
 secretGenerator:
   - name: postgres
     envs:

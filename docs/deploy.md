@@ -207,6 +207,28 @@ unset NEW
 | 頁面顯示正常但狀態碼都是 200 | frontend 連不到 backend 的頁面清單（proxy 會放行） | 確認 backend Ready、`API_BASE_URL` 正確 |
 | `docker: permission denied` | 加入 docker 群組後尚未重新登入 | 登出再登入 |
 
+## 正式網址與搜尋引擎（SEO）
+
+frontend 依環境變數 `SITE_URL`（網站正式網址）決定是否開放搜尋引擎收錄：
+
+| `SITE_URL` | `/robots.txt` | `/sitemap.xml` | 頁面 `<head>` |
+| --- | --- | --- | --- |
+| 留空（預設） | `Disallow: /`，禁止收錄 | 空的 | 不輸出 canonical / hreflang |
+| `https://www.example.com.tw` | 允許收錄（`/api/` 除外），並指向 sitemap | 三語系所有頁面，附各語系對應網址 | canonical 指向帶 `?lang=` 的網址，並列出三語系的 hreflang 與 `x-default`（繁中） |
+
+- 設定位置：`deploy/k8s/overlays/local/frontend-site-url.yaml`。**等網域綁定、HTTPS 可以正常連線之後**再填入，然後執行 `deploy/k8s/deploy.sh local`。
+- 在請求時才讀取，改網址不必重建 image；但 robots / sitemap / metadata 有數分鐘快取，改完後最晚數分鐘生效。
+- 頁面清單來自 `/api/v1/pages`，新增頁面（seed 匯入）後會自動出現在 sitemap。
+- 上線後到 Google Search Console 新增網域資源、用 DNS TXT 驗證，再提交 `https://<網域>/sitemap.xml`。
+
+驗證：
+
+```bash
+curl -s http://localhost/robots.txt
+curl -s http://localhost/sitemap.xml | head -20
+curl -s 'http://localhost/about/about-about?lang=en' | grep -o '<link rel="\(canonical\|alternate\)"[^>]*>'
+```
+
 ## 雲端（尚未使用）
 
 `deploy/k8s/overlays/cloud/` 只是骨架：image 改從 registry 拉取，`secret.env` 放在同一個 overlay 目錄（同樣不 commit）。若改接託管 DB，需要從 base 移除 postgres，並讓 backend 的連線主機改指向託管 DB；屆時再補上這部分的步驟。
