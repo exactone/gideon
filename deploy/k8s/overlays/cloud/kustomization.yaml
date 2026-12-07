@@ -1,0 +1,22 @@
+# 雲端託管 k8s 的骨架（尚未實際使用）：
+# - image 改從 registry 拉取（images 區塊）
+# - 若改接託管 DB：移除 base 的 postgres，並讓 secret 提供指向託管 DB 的帳密 / 主機
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+namespace: gideon
+resources:
+  - ../local/namespace.yaml
+  - ../../base
+images:
+  - name: gideon-backend
+    newName: REGISTRY.example.com/gideon/backend
+  - name: gideon-frontend
+    newName: REGISTRY.example.com/gideon/frontend
+secretGenerator:
+  - name: postgres
+    envs:
+      - secret.env
+generatorOptions:
+  labels:
+    gideon/stage: db
+  disableNameSuffixHash: true

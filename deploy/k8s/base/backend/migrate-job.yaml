@@ -1,0 +1,38 @@
+# 部署時先跑完這個 Job（alembic upgrade head → 匯入 seed_data），再更新 backend / frontend。
+# Job 建立後不能修改，每次部署由 deploy/k8s/deploy.sh 先刪除再重建。
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: migrate
+  labels:
+    gideon/stage: migrate
+spec:
+  backoffLimit: 2
+  ttlSecondsAfterFinished: 86400
+  template:
+    metadata:
+      labels:
+        app: migrate
+    spec:
+      restartPolicy: Never
+      securityContext:
+        runAsNonRoot: true
+      initContainers:
+        - name: migrate
+          image: gideon-backend:dev
+          command: ["alembic", "upgrade", "head"]
+          env: &db-env
+            - name: POSTGRES_USER
+              valueFrom:
+                secretKeyRef: { name: postgres, key: POSTGRES_USER }
+            - name: POSTGRES_PASSWORD
+              valueFrom:
+                secretKeyRef: { name: postgres, key: POSTGRES_PASSWORD }
+            - name: DATABASE_URL
+              value: postgresql+psycopg://$(POSTGRES_USER):$(POSTGRES_PASSWORD)@postgres:5432/gideon
+      containers:
+        # seed 為 upsert，可重複執行；之後若有後台編輯內容，需改為只在初次部署時執行
+        - name: seed
+          image: gideon-backend:dev
+          command: ["python", "-m", "app.seed"]
+          env: *db-env
