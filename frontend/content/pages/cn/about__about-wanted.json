@@ -1,0 +1,18 @@
+{
+  "path": "/about/about-wanted",
+  "lang": "cn",
+  "title": "徵求",
+  "documentTitle": "徵求 - ADVANCED COMBUSTION TECHNOLOGIES CO., LTD.",
+  "description": "",
+  "breadcrumb": [
+    {
+      "label": "首页",
+      "href": "/?lang=cn"
+    },
+    {
+      "label": "徵求",
+      "href": "/about/about-wanted?lang=cn"
+    }
+  ],
+  "html": "<div class=\"section about-305\" id=\"content\">\n<div class=\"container\" id=\"in-container\">\n<div class=\"row\">\n<article>\n<div class=\"article col-md-12 col-sm-12\">\n<div class=\"row\" id=\"page-titel\">\n<div class=\"col-xs-12\">\n<h1 class=\"page-header\">徵求</h1>\n<ul class=\"breadcrumb\" itemscope=\"\" itemtype=\"http://schema.org/BreadcrumbList\">\n<li itemprop=\"itemListElement\" itemscope=\"\" itemtype=\"http://schema.org/ListItem\">\n<a href=\"/?lang=cn\" itemprop=\"item\" title=\"首页\">\n<span itemprop=\"name\">首页</span>\n</a>\n<meta content=\"1\" itemprop=\"position\"/>\n</li>\n<li itemprop=\"itemListElement\" itemscope=\"\" itemtype=\"http://schema.org/ListItem\">\n<a href=\"/about/about-wanted?lang=cn\" itemprop=\"item\" title=\"徵求\">\n<span itemprop=\"name\">徵求</span>\n</a>\n<meta content=\"3\" itemprop=\"position\"/>\n</li>\n</ul>\n</div>\n</div>\n<div class=\"txtNormal cate-des\">\n<p></p>\n</div>\n<div class=\"row\">\n<div class=\"txtNormal col-xs-12 section-padding\" id=\"about-zone1\">\n<div class=\"row\">\n<div class=\"col-md-12\">\n<h4>\n徵求地区销售代表、经销商、与批量用户合作伙伴<br/>\n本公司提供优惠之价格给地区经销商与批量用户合作伙伴 </h4>\n<h5><a href=\"/contact?lang=tw\">联络我们</a></h5> </div>\n</div>\n<br/>\n</div>\n</div>\n</div>\n</article>\n</div>\n</div>\n</div>"
+}

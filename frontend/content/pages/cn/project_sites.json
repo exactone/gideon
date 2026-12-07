@@ -1,0 +1,14 @@
+{
+  "path": "/project_sites",
+  "lang": "cn",
+  "title": "安装实例",
+  "documentTitle": "安装实例 - ADVANCED COMBUSTION TECHNOLOGIES CO., LTD.",
+  "description": "",
+  "breadcrumb": [
+    {
+      "label": "首页",
+      "href": "/?lang=cn"
+    }
+  ],
+  "html": "<div class=\"project_sites-177\" id=\"content\">\n<div class=\"container\" id=\"in-container\">\n<div class=\"row\">\n<article>\n<div class=\"article col-sm-12 col-md-12\">\n<div class=\"row\" id=\"page-titel\">\n<div class=\"col-xs-12\">\n<h1 class=\"page-header\">\n安装实例 </h1>\n<ul class=\"breadcrumb\" itemscope=\"\" itemtype=\"http://schema.org/BreadcrumbList\">\n<li itemprop=\"itemListElement\" itemscope=\"\" itemtype=\"http://schema.org/ListItem\"> <a href=\"/?lang=cn\" itemprop=\"item\" title=\"首页\"> <span itemprop=\"name\">\n首页 </span> </a>\n<meta content=\"1\" itemprop=\"position\"/>\n</li>\n</ul>\n</div>\n</div>\n<br/>\n<ul class=\"row B-type list-inline\" id=\"in_msg_type\">\n<li class=\"col-xs-6\">\n<div class=\"row\">\n<div class=\"col-sm-5 news-img\"> <a href=\"/project_sites/project-sites-project-sites?lang=cn\" title=\"安装实例\"> <img alt=\"安装实例\" src=\"/images/nopic.png\" title=\"安装实例\"/>\n</a> </div>\n<div class=\"col-sm-7 textmsg\">\n<h4 class=\"newsTitle\"> <a href=\"/project_sites/project-sites-project-sites?lang=cn\" title=\"安装实例\">\n安装实例 </a>\n<br/>\n<small class=\"msg_date\"> <i aria-hidden=\"true\" class=\"fa fa-clock-o\"></i>\n</small> </h4>\n<p>\n</p>\n</div>\n<div class=\"col-sm-12 text-right more-box\" id=\"inside-msg-more\"> <a class=\"btn\" href=\"/project_sites/project-sites-project-sites?lang=cn\" title=\"安装实例\"> <i class=\"fa fa-plus-square\"></i>\n更多 </a> </div>\n</div>\n</li>\n<li class=\"col-xs-6\">\n<div class=\"row\">\n<div class=\"col-sm-5 news-img\"> <a href=\"/project_sites/project-sites-project-sites-list?lang=cn\" title=\"安装实例列表\"> <img alt=\"安装实例列表\" src=\"/images/nopic.png\" title=\"安装实例列表\"/>\n</a> </div>\n<div class=\"col-sm-7 textmsg\">\n<h4 class=\"newsTitle\"> <a href=\"/project_sites/project-sites-project-sites-list?lang=cn\" title=\"安装实例列表\">\n安装实例列表 </a>\n<br/>\n<small class=\"msg_date\"> <i aria-hidden=\"true\" class=\"fa fa-clock-o\"></i>\n</small> </h4>\n<p>\n</p>\n</div>\n<div class=\"col-sm-12 text-right more-box\" id=\"inside-msg-more\"> <a class=\"btn\" href=\"/project_sites/project-sites-project-sites-list?lang=cn\" title=\"安装实例列表\"> <i class=\"fa fa-plus-square\"></i>\n更多 </a> </div>\n</div>\n</li>\n</ul>\n<div class=\"row\">\n<div class=\"col-sm-12\">\n<div class=\"pages\"><ul class=\"pagination\"><li id=\"prev_btn\"><a class=\"prev disabled\" page=\"lastPage\">«</a></li><li><a class=\"active\" page=\"1\">1</a></li><li id=\"next_btn\"><a class=\"next disabled\" page=\"lastPage\">»</a></li></ul></div> </div>\n</div>\n</div>\n</article>\n</div>\n</div>\n</div>"
+}

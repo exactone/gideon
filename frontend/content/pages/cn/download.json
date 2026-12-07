@@ -1,0 +1,14 @@
+{
+  "path": "/download",
+  "lang": "cn",
+  "title": "档案下载",
+  "documentTitle": "档案下载 - ADVANCED COMBUSTION TECHNOLOGIES CO., LTD.",
+  "description": "",
+  "breadcrumb": [
+    {
+      "label": "首页",
+      "href": "/?lang=cn"
+    }
+  ],
+  "html": "<div class=\"section download-304\" id=\"content\">\n<div class=\"container\" id=\"in-container\">\n<div class=\"row\">\n<article>\n<div class=\"article col-md-12 col-sm-12\">\n<div class=\"row\" id=\"page-titel\">\n<div class=\"col-xs-12\">\n<h1 class=\"page-header\">档案下载</h1>\n<ul class=\"breadcrumb\" itemscope=\"\" itemtype=\"http://schema.org/BreadcrumbList\">\n<li itemprop=\"itemListElement\" itemscope=\"\" itemtype=\"http://schema.org/ListItem\">\n<a href=\"/?lang=cn\" itemprop=\"item\" title=\"首页\">\n<span itemprop=\"name\">首页</span>\n</a>\n<meta content=\"1\" itemprop=\"position\"/>\n</li>\n</ul>\n</div>\n</div>\n<div class=\"txtNormal cate-des\">\n<p></p>\n</div>\n<div class=\"row\">\n<div class=\"txtNormal col-xs-12 section-padding\" id=\"download-zone1\">\n<div class=\"row\">\n<div class=\"col-md-12\">\n<h5><a href=\"/proimage/control_page/gideon_burner_introduction_(940723)final.pdf\" target=\"_blank\"><strong>最先进技术</strong></a></h5> </div>\n</div>\n<br/>\n</div>\n</div>\n</div>\n</article>\n</div>\n</div>\n</div>"
+}

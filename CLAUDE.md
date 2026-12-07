@@ -77,6 +77,12 @@ npm run dev                               # http://localhost:3000
 npm run build && npm run lint
 ```
 
+原站內容擷取（在 repo 根目錄；由 `reference/original-site/` 產生 `frontend/content/pages/`）：
+
+```bash
+uv run scripts/extract_original.py
+```
+
 k8s 部署（在 repo 根目錄）：
 
 ```bash
@@ -89,6 +95,8 @@ kubectl port-forward svc/postgres 5432:5432         # 本機開發時連叢集�
 
 - **API 路徑**：統一以 `/api/v1/` 為前綴；語系以 query `lang`（預設 `tw`）傳遞，與原站一致。
 - **頁面資料模型**：以「選單分類 / 頁面（slug）/ 語系內容」為核心，前端路由與原站 URL 結構對齊（如 `/about/about-about`）。
+- **前端語系路由**：對外網址與原站相同（`/about/about-about?lang=tw`），由 `frontend/proxy.ts` 內部改寫成 `app/[lang]/...`；站內連結一律用 `localeHref()` 帶上 `?lang=`。
+- **前端版面**：沿用原站 CSS（`public/css/`，Bootstrap 3），元件的 DOM 結構與 class 名稱需與原站一致；Next.js 16 有破壞性變更，寫碼前先查 `frontend/node_modules/next/dist/docs/`。
 - **前端資料取得**：以 Server Components 呼叫後端 API；後端位址由環境變數 `NEXT_PUBLIC_API_BASE_URL` / `API_BASE_URL` 設定，不寫死。
 - **設定與機密**：DB 連線字串等放 `.env`（不 commit），提供 `.env.example`。
 - **TypeScript**：`strict: true`，避免 `any`；API 回應型別與後端 Pydantic schema 保持一致。
