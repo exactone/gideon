@@ -12,6 +12,7 @@
 
 from __future__ import annotations
 
+import copy
 import json
 import re
 from pathlib import Path
@@ -26,8 +27,6 @@ OUT = ROOT / "frontend" / "content" / "pages"
 LANGS = ("tw", "en", "cn")
 ORIGIN = "https://www.act-gideon.com.tw"
 
-# 首頁與聯絡我們版面特殊，另外處理；其餘頁面以通用內容頁呈現
-SKIP = {"index", "contact"}
 
 # 含空白的目錄改為小寫加連字號（與 frontend/public 的實際路徑一致）
 DIR_RENAMES = {
@@ -54,6 +53,8 @@ def is_asset(path: str) -> bool:
 
 def normalize_href(href: str, lang: str) -> str:
     """把原站連結轉成本站路徑：去掉網域、資產路徑改名、頁面連結統一帶 ?lang=。"""
+    if href.startswith("emailto:"):
+        return "mailto:" + href[len("emailto:") :]  # 原站筆誤
     if not href or href.startswith(("#", "mailto:", "tel:", "javascript:")):
         return href
     parts = urlsplit(href)
@@ -71,7 +72,7 @@ def normalize_href(href: str, lang: str) -> str:
     return f"{path}?{urlencode(query)}"
 
 
-def clean_html(node: Tag, lang: str) -> str:
+def clean_html(node: Tag, lang: str, *, inner: bool = False) -> str:
     for img in node.find_all("img"):
         if img.get("data-original"):
             img["src"] = img["data-original"]
@@ -92,12 +93,54 @@ def clean_html(node: Tag, lang: str) -> str:
     for el in node.select(".owl-stage, .owl-item"):
         if el.has_attr("style"):
             del el["style"]
-    html = str(node)
+    html = node.decode_contents() if inner else str(node)
     return re.sub(r"\n\s*\n+", "\n", html).strip()
 
 
 def text(el: Tag | BeautifulSoup | None) -> str:
     return " ".join(el.get_text(" ").split()) if el else ""
+
+
+def adapt_index(soup: BeautifulSoup) -> Tag:
+    """首頁沒有 #content 外框：取 banner 與 <article>，並補上 owl carousel 執行後的結構。"""
+    banner = soup.find("div", id="mainbanner")
+    owl = banner.find("div", id="owl-banner")
+    items = [c.extract() for c in owl.find_all("div", class_="item", recursive=False)]
+    owl["class"] = [*owl.get("class", []), "owl-loaded"]
+    outer = soup.new_tag("div", attrs={"class": "owl-stage-outer"})
+    stage = soup.new_tag("div", attrs={"class": "owl-stage"})
+    for index, item in enumerate(items):
+        wrapper = soup.new_tag(
+            "div", attrs={"class": "owl-item active" if index == 0 else "owl-item"}
+        )
+        wrapper.append(item)
+        stage.append(wrapper)
+    outer.append(stage)
+    owl.append(outer)
+
+    wrapper = soup.new_tag("div")
+    wrapper.append(banner.extract())
+    wrapper.append(soup.find("article").extract())
+    return wrapper
+
+
+def adapt_contact(content: Tag) -> None:
+    """寄信功能暫緩：移除聯絡表單與要求填表的說明，改在表單位置列出 email。"""
+    zone = content.find("div", id="contact-zone1")
+    intro = zone.find("p")
+    if intro is not None:
+        intro.decompose()  # 「如需取得更詳盡資訊，請填寫下方表單。」
+
+    email_item = next(
+        li for li in zone.find_all("li") if li.find("a", href=re.compile("mail"))
+    )
+    form = content.find("form", id="sendmailForm")
+    column = form.parent
+    column.clear()
+    column["id"] = "contact-email"
+    box = BeautifulSoup('<div class="txtNormal"><ul></ul></div>', "html.parser")
+    box.ul.append(copy.copy(email_item))
+    column.append(box)
 
 
 def extract(path: Path, lang: str) -> dict[str, object] | None:
@@ -109,6 +152,8 @@ def extract(path: Path, lang: str) -> dict[str, object] | None:
     if soup.find("div", id="content") is None:
         return None  # 例：英文版 about-wanted 為 404
     content = soup.find("div", id="content")
+    if path.stem == "contact":
+        adapt_contact(content)
     # 標題中的 <br> 保留為換行（例：最先進技術<br>基鼎極低氮氧化物燃燒器）
     title = ""
     h1 = content.find("h1")
@@ -124,7 +169,7 @@ def extract(path: Path, lang: str) -> dict[str, object] | None:
         )
 
     desc = soup.find("meta", attrs={"name": "description"})
-    route = "/" + path.stem.replace("__", "/")
+    route = "/" if path.stem == "index" else "/" + path.stem.replace("__", "/")
     return {
         "path": route,
         "lang": lang,
@@ -133,7 +178,12 @@ def extract(path: Path, lang: str) -> dict[str, object] | None:
         "description": desc["content"].strip() if desc and desc.get("content") else "",
         "breadcrumb": breadcrumb,
         # 整個 #content 區塊（含標題、麵包屑）原樣保留；各頁外框結構不一致，不拆解
-        "html": clean_html(content, lang),
+        # 首頁取 banner 與 <article> 兩個區塊（不含外層容器），其餘頁面為整個 #content
+        "html": (
+            clean_html(adapt_index(soup), lang, inner=True)
+            if path.stem == "index"
+            else clean_html(content, lang)
+        ),
     }
 
 
@@ -143,8 +193,6 @@ def main() -> None:
         out_dir = OUT / lang
         out_dir.mkdir(parents=True, exist_ok=True)
         for src in sorted((SRC / lang).glob("*.html")):
-            if src.stem in SKIP:
-                continue
             page = extract(src, lang)
             if page is None:
                 print(f"skip {lang}/{src.stem}（原站無此頁）")

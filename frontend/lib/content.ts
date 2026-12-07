@@ -27,14 +27,11 @@ export interface PageContent {
 
 const CONTENT_DIR = path.join(process.cwd(), "content", "pages");
 const SEGMENT = /^[a-z0-9_-]+$/i;
+/** 首頁內容檔名（對應原站 `/`） */
+const HOME_FILE = "index";
 
-export async function getPage(lang: Lang, segments: string[]): Promise<PageContent | null> {
-  "use cache";
-  // 只接受單純的路徑片段，避免 `..` 之類的路徑穿越
-  if (segments.length === 0 || !segments.every((s) => SEGMENT.test(s))) {
-    return null;
-  }
-  const file = path.join(CONTENT_DIR, lang, `${segments.join("__")}.json`);
+async function readPage(lang: Lang, name: string): Promise<PageContent | null> {
+  const file = path.join(CONTENT_DIR, lang, `${name}.json`);
   try {
     return JSON.parse(await readFile(file, "utf-8")) as PageContent;
   } catch {
@@ -42,9 +39,23 @@ export async function getPage(lang: Lang, segments: string[]): Promise<PageConte
   }
 }
 
+export async function getHomePage(lang: Lang): Promise<PageContent | null> {
+  "use cache";
+  return readPage(lang, HOME_FILE);
+}
+
+export async function getPage(lang: Lang, segments: string[]): Promise<PageContent | null> {
+  "use cache";
+  // 只接受單純的路徑片段，避免 `..` 之類的路徑穿越；首頁只能從 `/` 取得
+  if (segments.length === 0 || !segments.every((s) => SEGMENT.test(s))) return null;
+  const name = segments.join("__");
+  if (name === HOME_FILE) return null;
+  return readPage(lang, name);
+}
+
 export async function listPageSegments(lang: Lang): Promise<string[][]> {
   const files = await readdir(path.join(CONTENT_DIR, lang));
   return files
-    .filter((name) => name.endsWith(".json"))
+    .filter((name) => name.endsWith(".json") && name !== `${HOME_FILE}.json`)
     .map((name) => name.slice(0, -".json".length).split("__"));
 }

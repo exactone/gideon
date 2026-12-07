@@ -19,8 +19,8 @@ interface SiteShellProps {
   lang: Lang;
   /** 目前頁面的原站路徑（不含語系），用於選單 active 與語系切換 */
   path: string;
-  /** 首頁使用自己的大 banner，不顯示內頁 banner */
-  showInnerBanner?: boolean;
+  /** 首頁：header 用 `index_header`，且不顯示內頁 banner（首頁內容自帶大 banner） */
+  isHome?: boolean;
   children: ReactNode;
 }
 
@@ -121,10 +121,10 @@ function Slidebar({ lang, path }: { lang: Lang; path: string }) {
   );
 }
 
-function Header({ lang, path }: { lang: Lang; path: string }) {
+function Header({ lang, path, isHome }: { lang: Lang; path: string; isHome: boolean }) {
   return (
     <header>
-      <div id="header" className="in_header navbar-fixed-top">
+      <div id="header" className={isHome ? "index_header navbar-fixed-top" : "in_header navbar-fixed-top"}>
         <nav className="navbar">
           <div id="header-in" className="container">
             <div className="row">
@@ -229,12 +229,12 @@ function Footer({ lang }: { lang: Lang }) {
 }
 
 /** 全站共用版面，DOM 結構與 class 名稱與原站一致，以沿用原站 CSS。 */
-export function SiteShell({ lang, path, showInnerBanner = true, children }: SiteShellProps) {
+export function SiteShell({ lang, path, isHome = false, children }: SiteShellProps) {
   return (
     <ShellClient slidebar={<Slidebar lang={lang} path={path} />}>
       <div id="index_container" className="container-fluid">
-        <Header lang={lang} path={path} />
-        {showInnerBanner && <InnerBanner />}
+        <Header lang={lang} path={path} isHome={isHome} />
+        {!isHome && <InnerBanner />}
         {children}
         <Footer lang={lang} />
       </div>

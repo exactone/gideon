@@ -1,0 +1,18 @@
+{
+  "path": "/contact",
+  "lang": "en",
+  "title": "Contact",
+  "documentTitle": "Contact - ADVANCED COMBUSTION TECHNOLOGIES CO., LTD.",
+  "description": "",
+  "breadcrumb": [
+    {
+      "label": "HOME",
+      "href": "/?lang=en"
+    },
+    {
+      "label": "CONTACT",
+      "href": "/contact?lang=en"
+    }
+  ],
+  "html": "<div class=\"contact-3\" id=\"content\">\n<div class=\"container\" id=\"in-container\">\n<div class=\"row\">\n<article>\n<div class=\"article col-sm-12 col-md-12\">\n<div class=\"row\" id=\"page-titel\">\n<div class=\"col-xs-12\">\n<h1 class=\"page-header text-center\">\nContact </h1>\n<ul class=\"breadcrumb text-center\" itemscope=\"\" itemtype=\"http://schema.org/BreadcrumbList\">\n<li itemprop=\"itemListElement\" itemscope=\"\" itemtype=\"http://schema.org/ListItem\"> <a href=\"/?lang=en\" itemprop=\"item\" title=\"HOME\"> <span itemprop=\"name\">\nHOME </span> </a>\n<meta content=\"1\" itemprop=\"position\"/>\n</li>\n<li itemprop=\"itemListElement\" itemscope=\"\" itemtype=\"http://schema.org/ListItem\"> <a href=\"/contact?lang=en\" itemprop=\"item\" title=\"CONTACT\"> <span itemprop=\"name\">\nCONTACT </span> </a>\n<meta content=\"2\" itemprop=\"position\"/>\n</li>\n</ul>\n</div>\n</div>\n<div class=\"row\">\n<div id=\"contact-box\">\n<div class=\"txtNormal col-xs-12 section-padding\" id=\"contact-zone1\">\n<div class=\"row\">\n<div class=\"col-md-12\">\n<h6>Thanks for visiting Advanced Combustion Technologies website! We are looking forward to receiving your valuable comments. If you have any questions, please don't hesitate to contact us by using any of the methods below.</h6>\n<div class=\"row\">\n<div class=\"col-sm-6\">\n<ul>\n<li>Contact by Fax:<br/>\n<a href=\"tel:886-3-5788510\">886-3-5788510</a></li>\n<br/>\n<li>Contact by phone:<br/>\n<a href=\"tel:886-3-5788508\">886-3-5788508 </a></li>\n<br/>\n<li>Contact by e-mail:<br/>\n<a href=\"mailto:shyh1215@ms37.hinet.net\">shyh1215@ms37.hinet.net</a><br/>\n<a href=\"mailto:shyh1215@gmail.com\">shyh1215@gmail.com</a></li>\n</ul>\n</div>\n<div class=\"col-sm-6\">\n<ul>\n<li>Contact by Adress:<br/>\n<a href=\"https://www.google.com/maps?ll=24.774845,121.005547&amp;z=14&amp;t=m&amp;hl=zh-TW&amp;gl=TW&amp;mapclient=embed&amp;cid=12916981971086045853\">Advanced Combustion Technologies CO., LTD.<br/>\n4th F., No.13, Industry E.Rd.9, Science-Based Industrial Park Hsinchu, Taiwan</a></li>\n<br/>\n</ul>\n</div>\n</div> </div>\n</div>\n<br/>\n</div>\n<div class=\"col-xs-12\">\n<div class=\"row\">\n<div class=\"col-md-6 col-xs-12\" id=\"contact-map\">\n<div class=\"embed-container\">\n<iframe allowfullscreen=\"\" frameborder=\"0\" height=\"450\" src=\"https://www.google.com/maps/embed?pb=!1m14!1m8!1m3!1d14490.40644578146!2d121.005547!3d24.774845!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0xb34256aa64b5729d!2z5Z-66byO56eR5oqA6IKh5Lu95pyJ6ZmQ5YWs5Y-4!5e0!3m2!1szh-TW!2stw!4v1535008550382\" style=\"border:0\" width=\"100%\"></iframe> </div>\n</div>\n<div class=\"col-md-6 col-xs-12\" id=\"contact-email\"><div class=\"txtNormal\"><ul><li>Contact by e-mail:<br/>\n<a href=\"mailto:shyh1215@ms37.hinet.net\">shyh1215@ms37.hinet.net</a><br/>\n<a href=\"mailto:shyh1215@gmail.com\">shyh1215@gmail.com</a></li></ul></div></div>\n</div>\n</div>\n</div>\n</div>\n</div>\n</article>\n</div>\n</div>\n</div>"
+}

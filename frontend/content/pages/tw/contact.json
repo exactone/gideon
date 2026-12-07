@@ -1,0 +1,18 @@
+{
+  "path": "/contact",
+  "lang": "tw",
+  "title": "聯絡我們",
+  "documentTitle": "聯絡我們 - ADVANCED COMBUSTION TECHNOLOGIES CO., LTD.",
+  "description": "",
+  "breadcrumb": [
+    {
+      "label": "首頁",
+      "href": "/?lang=tw"
+    },
+    {
+      "label": "聯絡我們",
+      "href": "/contact?lang=tw"
+    }
+  ],
+  "html": "<div class=\"contact-215\" id=\"content\">\n<div class=\"container\" id=\"in-container\">\n<div class=\"row\">\n<article>\n<div class=\"article col-sm-12 col-md-12\">\n<div class=\"row\" id=\"page-titel\">\n<div class=\"col-xs-12\">\n<h1 class=\"page-header text-center\">\n聯絡我們 </h1>\n<ul class=\"breadcrumb text-center\" itemscope=\"\" itemtype=\"http://schema.org/BreadcrumbList\">\n<li itemprop=\"itemListElement\" itemscope=\"\" itemtype=\"http://schema.org/ListItem\"> <a href=\"/?lang=tw\" itemprop=\"item\" title=\"首頁\"> <span itemprop=\"name\">\n首頁 </span> </a>\n<meta content=\"1\" itemprop=\"position\"/>\n</li>\n<li itemprop=\"itemListElement\" itemscope=\"\" itemtype=\"http://schema.org/ListItem\"> <a href=\"/contact?lang=tw\" itemprop=\"item\" title=\"聯絡我們\"> <span itemprop=\"name\">\n聯絡我們 </span> </a>\n<meta content=\"2\" itemprop=\"position\"/>\n</li>\n</ul>\n</div>\n</div>\n<div class=\"row\">\n<div id=\"contact-box\">\n<div class=\"txtNormal col-xs-12 section-padding\" id=\"contact-zone1\">\n<div class=\"row\">\n<div class=\"col-md-12\">\n<h6>感謝您瀏覽基鼎科技股份有限公司的網站！我們很期待能取得您寶貴的建議。如果您有任何的問題，請不吝透過網頁資訊聯繫我們。</h6>\n<div class=\"row\">\n<div class=\"col-sm-6\">\n<ul>\n<li>傳真:<br/>\n<a href=\"tel:886-3-5788510\">886-3-5788510</a></li>\n<br/>\n<li>電話:<br/>\n<a href=\"tel:886-3-5788508\">886-3-5788508 </a></li>\n<br/>\n<li>電子郵件:<br/>\n<a href=\"mailto:shyh1215@ms37.hinet.net\">shyh1215@ms37.hinet.net</a><br/>\n<a href=\"mailto:shyh1215@gmail.com\">shyh1215@gmail.com</a></li>\n</ul>\n</div>\n<div class=\"col-sm-6\">\n<ul>\n<li>地址:<br/>\n<a href=\"https://www.google.com/maps?ll=24.774845,121.005547&amp;z=14&amp;t=m&amp;hl=zh-TW&amp;gl=TW&amp;mapclient=embed&amp;cid=12916981971086045853\">基鼎科技股份有限公司<br/>\n新竹市東區科學工業園區工業東九路13號4樓</a></li>\n</ul>\n</div>\n</div> </div>\n</div>\n<br/>\n</div>\n<div class=\"col-xs-12\">\n<div class=\"row\">\n<div class=\"col-md-6 col-xs-12\" id=\"contact-map\">\n<div class=\"embed-container\">\n<iframe allowfullscreen=\"\" frameborder=\"0\" height=\"450\" src=\"https://www.google.com/maps/embed?pb=!1m14!1m8!1m3!1d14490.40644578146!2d121.005547!3d24.774845!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0xb34256aa64b5729d!2z5Z-66byO56eR5oqA6IKh5Lu95pyJ6ZmQ5YWs5Y-4!5e0!3m2!1szh-TW!2stw!4v1535008550382\" style=\"border:0\" width=\"100%\"></iframe> </div>\n</div>\n<div class=\"col-md-6 col-xs-12\" id=\"contact-email\"><div class=\"txtNormal\"><ul><li>電子郵件:<br/>\n<a href=\"mailto:shyh1215@ms37.hinet.net\">shyh1215@ms37.hinet.net</a><br/>\n<a href=\"mailto:shyh1215@gmail.com\">shyh1215@gmail.com</a></li></ul></div></div>\n</div>\n</div>\n</div>\n</div>\n</div>\n</article>\n</div>\n</div>\n</div>"
+}
